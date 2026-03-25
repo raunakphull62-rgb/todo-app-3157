@@ -1,0 +1,19 @@
+[env]
+PYTHON_VERSION = "3.10"
+
+[services]
+web = {
+  build = ".",
+  command = "uvicorn main:app --host 0.0.0.0 --port 8000",
+  environment = {
+    SUPABASE_URL = "${SUPABASE_URL}",
+    SUPABASE_KEY = "${SUPABASE_KEY}",
+    JWT_SECRET = "${JWT_SECRET}",
+  },
+  ports = ["8000:8000"],
+}
+
+[variables]
+SUPABASE_URL = "https://your-supabase-url.supabase.co"
+SUPABASE_KEY = "your-supabase-key"
+JWT_SECRET = "your-jwt-secret"
